@@ -32,4 +32,5 @@ Route::middleware('auth.custom')->group(function () {
     Route::get('/reports/submit', [MaintenanceReportController::class, 'create']);
     Route::post('/reports/submit', [MaintenanceReportController::class, 'store']);
     Route::get('/reports/approve', [MaintenanceReportController::class, 'approveList']);
+    Route::get('/reports/get-maintenance', [MaintenanceReportController::class, 'getMaintenance']);
 });
