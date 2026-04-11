@@ -10,7 +10,7 @@
 <div class="row mb-3">
     <div class="col-md-4">
         <label>หน่วยงาน</label>
-        <select name="department_id" class="form-control" onchange="this.form.submit()">
+        <select name="department_id" class="form-control" >
             <option value="">-- เลือกหน่วยงาน --</option>
 
             @foreach($departments as $d)
