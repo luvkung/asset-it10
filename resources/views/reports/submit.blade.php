@@ -64,3 +64,4 @@
 
 <button class="btn btn-primary">📤 ส่งรายงาน</button>
 </form>
+@endsection
