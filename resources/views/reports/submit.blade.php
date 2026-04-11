@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
 @section('content')
-<h4>📤 ส่งรายงานประจำปี {{ $year }}</h4>
+<h3>📤 ส่งรายงานประจำปี {{ $year }}</h3>
 
-<form method="POST">
+<form method="POST" class="row mb-3">
 @csrf
 
 <div class="row mb-3">
