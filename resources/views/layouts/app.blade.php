@@ -27,6 +27,11 @@
     border-radius: 12px;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
+
+    .table-small {
+        font-size: 13px;
+    }
+
     </style>
 </head>
 
@@ -40,7 +45,9 @@
             <h4 class="p-3">Asset</h4>
 
             <a href="/dashboard">Dashboard</a>
+            <a href="/import">Import</a>
             <a href="/assets">Assets</a>
+            <a href="/reports/maintenance">Report MA</a>
             <a href="/logout">Logout</a>
         </div>
 

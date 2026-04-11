@@ -15,8 +15,8 @@ class AuthController extends Controller
 
 public function logout()
 {
-    Session::flush(); // Åº session ·Ñé§ËÁ´
-    return redirect('/'); // ¡ÅÑºä»Ë¹éÒ login
+    Session::flush(); // Åº session ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    return redirect('/'); // ï¿½ï¿½Ñºï¿½Ë¹ï¿½ï¿½ login
 }
 
 
@@ -25,12 +25,12 @@ public function logout()
         $username = $request->username;
         $password = $request->password;
 
-        // ?? àÃÕÂ¡ API ¡»À.
+        // ?? ï¿½ï¿½ï¿½Â¡ API ï¿½ï¿½ï¿½.
         $url = "https://intranet.pwa.co.th/login/webservice_reg10.php?username=$username&password=$password";
 
         $data = file_get_contents($url);
 
-        // ?? µÑ´ string (ÊÓ¤Ñ­)
+        // ?? ï¿½Ñ´ string (ï¿½Ó¤Ñ­)
         $str_left = substr($data, 1);
         $str_right = substr($str_left, 0, -2);
 
@@ -41,14 +41,14 @@ public function logout()
     }
         if ($json['check'] == "Pass") {
 
-            // ?? à¡çº session
+            // ?? ï¿½ï¿½ session
             Session::put('user', [
                 'username' => $json['user'],
                 'name' => $json['Name'],
                 'surname' => $json['Surname'],
                 'jobname' => $json['Job_name'], 
-		'dep_name' => $json['dep_name'],
-		'div_name' => $json['div_name'],
+		        'dept_code' => $json['dep_name'],
+		        'div_name' => $json['div_name'],
                 'position' => $json['Position']
             ]);
 

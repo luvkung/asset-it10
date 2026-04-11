@@ -19,8 +19,13 @@ class ImportController extends Controller
             'file' => 'required|mimes:xlsx,xls'
         ]);
 
-        Excel::import(new AssetImport, $request->file('file'));
+        $import = new AssetImport();
+        Excel::import($import, $request->file('file'));
 
-        return back()->with('success', 'Import ÊÓàÃç¨');
+        return back()->with([
+        'success' => 'Import à¸ªà¸³à¹€à¸£à¹‡à¸ˆ',
+        'successCount' => $import->successCount,
+        'skipCount' => $import->skipCount
+    ]);
     }
 }

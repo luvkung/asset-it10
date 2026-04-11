@@ -11,19 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-Schema::create('asset_logs', function (Blueprint $table) {
+        Schema::create('asset_logs', function (Blueprint $table) {
     $table->id();
+    $table->foreignId('asset_id')->constrained()->cascadeOnDelete();
 
-    $table->foreignId('asset_id')->constrained('assets')->cascadeOnDelete();
+    $table->string('field');       // field ที่แก้
+    $table->text('old_value')->nullable();
+    $table->text('new_value')->nullable();
 
-    $table->string('action'); // create, update, transfer, repair
-    $table->text('detail')->nullable();
-
-    $table->foreignId('created_by')->constrained('users');
-
+    $table->string('updated_by')->nullable(); // user login
     $table->timestamps();
-});
-    }
+});    }
 
     /**
      * Reverse the migrations.

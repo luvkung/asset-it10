@@ -25,22 +25,14 @@
 
     <hr>
 
-    <h5>ตัวอย่างตาราง Excel</h5>
+    @if(session('success'))
+<div class="alert alert-success">
+    <h5>{{ session('success') }}</h5>
 
-    <table class="table table-bordered mt-2">
-        <tr class="table-dark">
-            <th>asset_code</th>
-            <th>name</th>
-            <th>department_code</th>
-            <th>status</th>
-        </tr>
-        <tr>
-            <td>IT001</td>
-            <td>Computer Dell</td>
-            <td>551205</td>
-            <td>active</td>
-        </tr>
-    </table>
+    <p>✅ สำเร็จ: {{ session('successCount') }} รายการ</p>
+    <p>❌ ข้าม: {{ session('skipCount') }} รายการ</p>
+</div>
+@endif
 
 </div>
 

@@ -1,80 +1,110 @@
 <?php
-
 namespace App\Http\Controllers;
-use App\Http\Controllers\Controller; 
-use Illuminate\Http\Request;
+
 use App\Models\Asset;
 use App\Models\Department;
-use Illuminate\Support\Facades\Session;
+use App\Models\AssetCategory;
+use Illuminate\Http\Request;
+use App\Models\AssetLog;
+
 
 class AssetController extends Controller
 {
-    // ?? LIST
-    public function index()
-    {
-        $user = Session::get('user');
+    public function index(Request $request)
+{
+    $user = session('user');
 
-        if ($user['department_code'] == '551205') {
-            $assets = Asset::with('department')->get();
-        } else {
-            $assets = Asset::whereHas('department', function ($q) use ($user) {
-                $q->where('dept_code', $user['department_code']);
-            })->with('department')->get();
+    $query = Asset::with(['department', 'category']);
+
+    /*// üîê filter ‡∏ï‡∏≤‡∏°‡∏™‡∏¥‡∏ó‡∏ò‡∏¥‡πå
+    if ($user['dept_code'] != '551205') {
+        $query->whereHas('department', function ($q) use ($user) {
+            $q->where('dept_code', $user['dept_code']);
+        });
+    }*/
+
+    // üéØ filter ‡∏´‡∏ô‡πà‡∏ß‡∏¢‡∏á‡∏≤‡∏ô
+    if ($request->department_id) {
+        $query->where('department_id', $request->department_id);
+    }
+
+    // üéØ filter ‡∏õ‡∏£‡∏∞‡πÄ‡∏†‡∏ó
+    if ($request->category_id) {
+        $query->where('category_id', $request->category_id);
+    }
+
+    if ($request->keyword) {
+    $keyword = trim($request->keyword);
+
+    $query->where(function ($q) use ($keyword) {
+        $q->where('asset_code', 'like', "%{$keyword}%")
+          ->orWhere('serial_number', 'like', "%{$keyword}%");
+    });
+}
+
+    $assets = $query->latest()->paginate(10);
+
+    $departments = Department::all();
+    $categories = AssetCategory::all();
+
+
+
+    return view('assets.index', compact('assets','departments','categories'));
+}
+
+
+public function show($id)
+{
+    $asset = \App\Models\Asset::with(['department','category','logs'])
+                ->findOrFail($id);
+
+    return view('assets.show', compact('asset'));
+}
+
+public function edit($id)
+{
+    $asset = Asset::findOrFail($id);
+    return view('assets.edit', compact('asset'));
+}
+public function update(Request $request, $id)
+{
+    $asset = Asset::findOrFail($id);
+
+    $user = session('user')['name'] ?? 'unknown';
+
+    $fields = [
+        'current_user',
+        'location',
+        'procurement',
+        'warranty_start',
+        'warranty_end',
+        'status'
+    ];
+
+    foreach ($fields as $field) {
+
+        $old = $asset->$field;
+        $new = $request->$field;
+
+        if ($old != $new) {
+
+            // üî• ‡∏ö‡∏±‡∏ô‡∏ó‡∏∂‡∏Å log
+            AssetLog::create([
+                'asset_id' => $asset->id,
+                'field' => $field,
+                'old_value' => $old,
+                'new_value' => $new,
+                'updated_by' => $user
+            ]);
+
+            // üî• update ‡∏Ñ‡πà‡∏≤
+            $asset->$field = $new;
         }
-
-        return view('assets.index', compact('assets'));
     }
 
-    // ?? CREATE FORM
-    public function create()
-    {
-        $departments = Department::all();
-        return view('assets.create', compact('departments'));
-    }
+    $asset->save();
 
-    // ?? STORE
-    public function store(Request $request)
-    {
-        $request->validate([
-            'asset_code' => 'required|unique:assets',
-            'name' => 'required',
-            'department_id' => 'required'
-        ]);
-
-        Asset::create($request->all());
-
-        return redirect('/assets')->with('success', '‡æ‘Ë¡¢ÈÕ¡Ÿ≈ ”‡√Á®');
-    }
-
-    // ?? EDIT FORM
-    public function edit($id)
-    {
-        $asset = Asset::findOrFail($id);
-        $departments = Department::all();
-
-        return view('assets.edit', compact('asset', 'departments'));
-    }
-
-    // ?? UPDATE
-    public function update(Request $request, $id)
-    {
-        $asset = Asset::findOrFail($id);
-
-        $request->validate([
-            'asset_code' => 'required|unique:assets,asset_code,' . $id,
-            'name' => 'required'
-        ]);
-
-        $asset->update($request->all());
-
-        return redirect('/assets')->with('success', '·°È‰¢ ”‡√Á®');
-    }
-
-    // ?? DELETE
-    public function destroy($id)
-    {
-        Asset::findOrFail($id)->delete();
-
-        return redirect('/assets')->with('success', '≈∫ ”‡√Á®');
-    }
+    return redirect('/assets/'.$asset->id)
+        ->with('success','‡πÅ‡∏Å‡πâ‡πÑ‡∏Ç‡∏™‡∏≥‡πÄ‡∏£‡πá‡∏à');
+}
 }
