@@ -1,3 +1,6 @@
+@extends('layouts.app')
+
+@section('content')
 <h4>📤 ส่งรายงานประจำปี {{ $year }}</h4>
 
 <form method="POST">
