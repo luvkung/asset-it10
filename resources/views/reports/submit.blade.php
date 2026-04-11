@@ -8,15 +8,11 @@
 
 <div class="row mb-3">
     <div class="col-md-4">
-        <label>หน่วยงาน</label>
-        <select name="department_id" class="form-control" required >
+        < <label>หน่วยงาน</label>
+        <select name="department_id" class="form-control">
             @foreach($departments as $d)
-            <option value="{{ $d->id }}" 
-                {{ $department_id == $d->id ? 'selected' : '' }}>
-                {{ $d->dept_name }}
-            </option>
+            <option value="{{ $d->id }}">{{ $d->dept_name }}</option>
             @endforeach
-
         </select>
     </div>
     <div class="col-md-4">
