@@ -1,7 +1,3 @@
-@extends('layouts.app')
-
-@section('content')
-
 <h4>📤 ส่งรายงานประจำปี {{ $year }}</h4>
 
 <form method="POST">
@@ -10,7 +6,7 @@
 <div class="row mb-3">
     <div class="col-md-4">
         <label>หน่วยงาน</label>
-        <select name="department_id" class="form-control" >
+        <select name="department_id" class="form-control" required >
             <option value="">-- เลือกหน่วยงาน --</option>
 
             @foreach($departments as $d)
