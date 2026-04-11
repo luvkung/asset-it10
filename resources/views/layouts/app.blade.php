@@ -45,10 +45,11 @@
             <h4 class="p-3">Asset</h4>
 
             <a href="/dashboard">Dashboard</a>
-            <a href="/import">Import</a>
-            <a href="/assets">Assets</a>
-            <a href="/reports/maintenance">Report MA</a>
-            <a href="/logout">Logout</a>
+            <a href="/import">นำเข้าข้อมูล</a>
+            <a href="/assets">ทะเบียนสินทรัพย์</a>
+            <a href="/reports/maintenance">รายการบำรุงรักษา</a>
+            <a href="/reports/submit">ส่งรายงานบำรุงรักษา</a>
+            <a href="/logout">ออกจากระบบ</a>
         </div>
 
         <!-- Content -->
